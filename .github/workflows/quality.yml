@@ -67,6 +67,16 @@ jobs:
         with:
           components: rustfmt, clippy
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Set up Python for PyO3
+        run: |
+          uv python install 3.12
+          echo "PYO3_PYTHON=$(uv python find 3.12)" >> "$GITHUB_ENV"
+
       - name: Rust format check
         run: make rust-fmt
 
