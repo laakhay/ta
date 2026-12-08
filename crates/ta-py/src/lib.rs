@@ -6,7 +6,7 @@ mod errors;
 mod state;
 
 #[pymodule]
-fn ta_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _ta_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(api::dataset::engine_version, m)?)?;
     m.add_function(wrap_pyfunction!(api::dataset::dataset_create, m)?)?;
     m.add_function(wrap_pyfunction!(api::dataset::dataset_drop, m)?)?;
