@@ -191,11 +191,7 @@ def _aligned_context(
         raise ValueError("fib_structure requires high, low, and close series")
     high, low, close = context.high, context.low, context.close
     for name, series in (("low", low), ("close", close)):
-        if (
-            series.symbol != high.symbol
-            or series.timeframe != high.timeframe
-            or series.timestamps != high.timestamps
-        ):
+        if series.symbol != high.symbol or series.timeframe != high.timeframe or series.timestamps != high.timestamps:
             raise ValueError(f"high and {name} series must align by symbol, timeframe, and timestamp")
     if not high.timestamps:
         raise ValueError("fib_structure requires at least one bar")

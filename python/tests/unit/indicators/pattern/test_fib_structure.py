@@ -20,6 +20,7 @@ def _bars() -> OHLCV:
     lows = [9, 10, 8, 13, 12, 13, 7, 12, 11, 4]
     closes = [9, 11, 10, 13, 12, 15, 14, 14, 13, 4]
     timestamps = tuple(datetime(2024, 1, 1, tzinfo=UTC) + timedelta(minutes=30 * i) for i in range(len(highs)))
+
     def prices(values: list[int]) -> tuple[Decimal, ...]:
         return tuple(Decimal(str(value)) for value in values)
 
