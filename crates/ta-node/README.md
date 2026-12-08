@@ -26,7 +26,7 @@ Current direct endpoints:
 ```bash
 cargo check -p ta-node
 cargo clippy -p ta-node --all-targets -- -D warnings
-cargo test -p ta-node
+npm test
 ```
 
 Validation:

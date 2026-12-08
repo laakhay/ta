@@ -26,7 +26,7 @@ test-py: ## Run Python tests (without coverage)
 	@$(UV_RUN) --with pytest python -m pytest $(PYTHON_TESTS_DIR)/ -q
 
 test-rs: ## Run Rust workspace tests
-	cargo test --workspace --manifest-path $(RUST_WORKSPACE)/Cargo.toml
+	cargo test --workspace --exclude ta-node --manifest-path $(RUST_WORKSPACE)/Cargo.toml
 
 test-cov: ## Run tests with coverage (HTML report)
 	$(UV_RUN) --with pytest --with pytest-cov python -m pytest $(PYTHON_TESTS_DIR)/unit/ --cov=laakhay.ta --cov-report=term-missing --cov-report=html -v
@@ -79,7 +79,7 @@ ci-quick: format-check-rs lint-rs lint-py ## Fast local CI guard
 node-ci: ## Run ta-node quality checks
 	cargo check -p ta-node --manifest-path $(RUST_WORKSPACE)/Cargo.toml
 	cargo clippy -p ta-node --manifest-path $(RUST_WORKSPACE)/Cargo.toml --all-targets -- -D warnings
-	cargo test -p ta-node --manifest-path $(RUST_WORKSPACE)/Cargo.toml
+	npm test --prefix crates/ta-node
 
 # Compatibility aliases (can be removed later)
 rust-check: check-rs ## Alias for check-rs

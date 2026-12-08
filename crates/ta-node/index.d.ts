@@ -19,8 +19,8 @@ export interface StochasticOutput {
 
 export interface AdxOutput {
   adx: number[];
-  plus_di: number[];
-  minus_di: number[];
+  plusDi: number[];
+  minusDi: number[];
 }
 
 export interface IchimokuOutput {
