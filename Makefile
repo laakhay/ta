@@ -10,19 +10,18 @@ UV_PIP := cd $(PYTHON_PROJECT_DIR) && $(UV) pip
 RUST_WORKSPACE ?= .
 PYTHON_DIR ?= src
 PYTHON_TESTS_DIR ?= tests
-MATURIN_MANIFEST ?= ../crates/ta-py/Cargo.toml
 
 install: install-dev ## Install dependencies (dev mode)
 
 install-dev: ## Install dependencies (dev mode)
 	$(UV_SYNC) --extra dev
-	$(UV_RUN) --with maturin maturin develop --manifest-path $(MATURIN_MANIFEST)
+	$(UV_RUN) --with maturin maturin develop
 	$(UV_PIP) install -e . --no-build-isolation
 
 test: test-py test-rs ## Run all tests (Python + Rust)
 
 test-py: ## Run Python tests (without coverage)
-	@$(UV_RUN) --with maturin maturin develop --manifest-path $(MATURIN_MANIFEST)
+	@$(UV_RUN) --with maturin maturin develop
 	@$(UV_RUN) --with pytest python -m pytest $(PYTHON_TESTS_DIR)/ -q
 
 test-rs: ## Run Rust workspace tests
@@ -69,8 +68,9 @@ fix: lint-fix format ## Auto-fix all fixable issues (lint + format)
 
 ci: lint format-check test ## Run full CI-equivalent checks
 
-build: ## Build the package
-	$(UV_RUN) --with maturin maturin build --manifest-path $(MATURIN_MANIFEST) --release
+build: ## Build the Python source distribution and wheel
+	$(UV) build $(PYTHON_PROJECT_DIR) --sdist --python $(UV_PYTHON) --out-dir dist --clear
+	$(UV_RUN) --with maturin maturin build --release --out ../dist
 
 check-rs: ## Run cargo check for Rust workspace
 	cargo check --workspace --manifest-path $(RUST_WORKSPACE)/Cargo.toml

@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "laakhay-ta"
-version = "0.1.0b0"
+version = "0.3.0"
 description = "Rust-first Technical Analysis Library by Laakhay"
 readme = "../README.md"
 requires-python = ">=3.12"
@@ -31,8 +31,12 @@ dev = [
 
 [tool.maturin]
 manifest-path = "../crates/ta-py/Cargo.toml"
-module-name = "ta_py"
+module-name = "ta_py._ta_py"
 bindings = "pyo3"
+python-source = "src"
+python-packages = ["laakhay", "ta_py"]
+compatibility = "pypi"
+exclude = ["**/__pycache__/**", "**/*.pyc"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
