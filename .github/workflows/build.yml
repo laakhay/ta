@@ -20,7 +20,9 @@ jobs:
           version: "latest"
       
       - name: Set up Python
-        run: uv python install 3.12
+        run: |
+          uv python install 3.12
+          echo "PYO3_PYTHON=$(uv python find 3.12)" >> "$GITHUB_ENV"
       
       - name: Install dependencies
         run: make install-dev

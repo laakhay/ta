@@ -1,4 +1,5 @@
 use pyo3::prelude::*;
+use pyo3::types::{PyDict, PyList};
 
 use crate::conversions::IchimokuTuple;
 
@@ -298,6 +299,79 @@ pub(crate) fn swing_points_raw(
         right,
         allow_equal_extremes,
     ))
+}
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn fib_structure_raw(
+    py: Python<'_>,
+    high: Vec<f64>,
+    low: Vec<f64>,
+    close: Vec<f64>,
+    left: usize,
+    right: usize,
+    ratio: f64,
+    atr_period: usize,
+    min_extension_atr: f64,
+    anchor_break_atr: f64,
+    touch_tolerance_atr: f64,
+    break_buffer_atr: f64,
+    rejection_atr: f64,
+    rejection_window: usize,
+    cluster_tolerance_atr: f64,
+    allow_equal_extremes: bool,
+) -> PyResult<PyObject> {
+    let levels = ta_engine::indicators::pattern::fib_structure(
+        &high,
+        &low,
+        &close,
+        left,
+        right,
+        ratio,
+        atr_period,
+        min_extension_atr,
+        anchor_break_atr,
+        touch_tolerance_atr,
+        break_buffer_atr,
+        rejection_atr,
+        rejection_window,
+        cluster_tolerance_atr,
+        allow_equal_extremes,
+    )
+    .map_err(pyo3::exceptions::PyValueError::new_err)?;
+
+    let output = PyList::empty(py);
+    for level in levels {
+        let record = PyDict::new(py);
+        record.set_item(
+            "side",
+            match level.side {
+                ta_engine::indicators::pattern::FibSide::Long => "long",
+                ta_engine::indicators::pattern::FibSide::Short => "short",
+            },
+        )?;
+        record.set_item("epoch", level.epoch)?;
+        record.set_item("level_number", level.level_number)?;
+        record.set_item("cluster_id", level.cluster_id)?;
+        record.set_item(
+            "confluence_count_at_creation",
+            level.confluence_count_at_creation,
+        )?;
+        record.set_item("ratio", level.ratio)?;
+        record.set_item("price", level.price)?;
+        record.set_item("anchor_price", level.anchor_price)?;
+        record.set_item("anchor_index", level.anchor_index)?;
+        record.set_item("extension_price", level.extension_price)?;
+        record.set_item("extension_index", level.extension_index)?;
+        record.set_item("available_index", level.available_index)?;
+        record.set_item("strength_at_creation_atr", level.strength_at_creation_atr)?;
+        record.set_item("first_touch_index", level.first_touch_index)?;
+        record.set_item("broken_index", level.broken_index)?;
+        record.set_item("retired_index", level.retired_index)?;
+        record.set_item("rejected_index", level.rejected_index)?;
+        record.set_item("tested_before_available", level.tested_before_available)?;
+        output.append(record)?;
+    }
+    Ok(output.into())
 }
 #[pyfunction]
 pub(crate) fn cci(

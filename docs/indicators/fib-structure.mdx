@@ -1,0 +1,35 @@
+# Structural Fibonacci levels
+
+`fib_structure` tracks 0.618 pullback levels from confirmed swing pivots in both directions. It returns a variable number of levels, so use it as a Python analysis helper rather than a fixed-output expression indicator.
+
+```python
+from laakhay.ta.indicators.pattern import fib_structure
+
+structure = fib_structure(btc_30m_data, left=5, right=5)
+long_levels = structure.long_levels
+short_levels = structure.short_levels
+```
+
+The input can be an `OHLCV`, `SeriesContext`, single-market `Dataset`, or filtered `DatasetView`. For a multi-market dataset, select one market first:
+
+```python
+structure = fib_structure(
+    dataset.select(symbol="BTCUSDT", timeframe="30m"),
+    left=5,
+    right=5,
+)
+```
+
+Bullish epochs start at a confirmed swing low. Each significant confirmed higher high creates a long retracement level from that low. Bearish epochs start at a confirmed swing high; each significant confirmed lower low creates a short retracement level. An ATR-buffered break of the anchor retires its levels, and a stronger opposite extreme can establish a new epoch.
+
+Each level exposes its anchor, extension, price, confirmation index, and `valid_mask`, `active_mask`, `touch_mask`, `broken_mask`, `retired_mask`, and `rejected_mask`. Levels only become available when their swing is confirmed. A level touched before or on that confirmation bar is not marked active afterward.
+
+Turn levels into aligned TA series for plotting or analysis:
+
+```python
+level = structure.long_levels[0]
+line = structure.series_for(level, state="valid")
+all_lines = structure.lines(side="long")
+```
+
+`series_for` returns a normal `laakhay.ta.core.Series[Price]`; its availability mask follows the requested `valid` or `active` state. Defaults use a 0.618 ratio, 2-bar swing confirmation, ATR-scaled minimum extension and break/touch tolerances. Pass `left`, `right`, and the ATR parameters explicitly when matching a particular analysis setup.

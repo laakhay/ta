@@ -63,6 +63,7 @@ from .momentum.rsi import rsi
 from .momentum.stochastic import stochastic
 from .momentum.williams_r import williams_r
 from .pattern.fib import fib_anchor_high, fib_anchor_low, fib_level_down, fib_level_up, fib_retracement
+from .pattern.fib_structure import FibStructureLevel, FibStructureResult, fib_structure
 from .pattern.swing import swing_high_at, swing_highs, swing_low_at, swing_lows, swing_points
 from .trend.bbands import bbands
 from .trend.ema import ema
@@ -134,6 +135,9 @@ __all__ = [
     "fib_anchor_low",
     "fib_level_down",
     "fib_level_up",
+    "FibStructureLevel",
+    "FibStructureResult",
+    "fib_structure",
     # Event patterns
     "crossup",
     "crossdown",

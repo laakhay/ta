@@ -7,7 +7,7 @@ pub mod runtime;
 
 pub use core::{contracts, dataset, dataset_ops, events, metadata};
 pub use execution::incremental;
-pub use indicators::{momentum, moving_averages, rolling, trend, volatility, volume};
+pub use indicators::{momentum, moving_averages, pattern, rolling, trend, volatility, volume};
 pub use runtime::{
     compute_indicator, runtime_catalog, ComputeIndicatorRequest, ComputeIndicatorResponse,
     ComputeRuntimeError, NamedSeries, OhlcvInput, RuntimeCatalogEntry,
