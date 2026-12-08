@@ -502,6 +502,7 @@ impl FenwickTree {
         }
     }
 
+    #[allow(unknown_lints, clippy::manual_isolate_lowest_one)] // Keep compatibility with older Clippy versions.
     fn add(&mut self, index: usize, delta: isize) {
         let mut cursor = index + 1;
         while cursor < self.tree.len() {
