@@ -52,6 +52,7 @@ fn ta_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(api::indicators::supertrend, m)?)?;
     m.add_function(wrap_pyfunction!(api::indicators::adx, m)?)?;
     m.add_function(wrap_pyfunction!(api::indicators::swing_points_raw, m)?)?;
+    m.add_function(wrap_pyfunction!(api::indicators::fib_structure_raw, m)?)?;
     m.add_function(wrap_pyfunction!(api::indicators::cci, m)?)?;
     m.add_function(wrap_pyfunction!(api::indicators::williams_r, m)?)?;
     m.add_function(wrap_pyfunction!(api::indicators::elder_ray, m)?)?;
